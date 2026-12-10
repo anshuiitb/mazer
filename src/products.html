@@ -1,0 +1,56 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/shoppulse.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading sp-heading">
+    <div>
+        <h3>Products &amp; Inventory</h3>
+        <p class="sp-subtitle">Stock levels, sales velocity and margins per SKU</p>
+    </div>
+</div>
+
+<div class="page-content">
+    <!-- Inventory totals: filled from GET /products -->
+    <section class="row" id="inventory-totals"></section>
+
+    <section class="card">
+        <div class="card-body">
+            <div class="sp-toolbar mb-3">
+                <label class="sp-search mb-0">
+                    <span class="visually-hidden">Search products</span>
+                    <i class="bi bi-search"></i>
+                    <input type="search" class="form-control" id="search" placeholder="Search name or SKU" autocomplete="off">
+                </label>
+                <select class="form-select" id="category" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                </select>
+                <select class="form-select" id="stock" aria-label="Filter by stock level">
+                    <option value="">Any stock level</option>
+                    <option value="in">In stock</option>
+                    <option value="low">Low stock</option>
+                    <option value="out">Out of stock</option>
+                </select>
+                <select class="form-select" id="sort" aria-label="Sort products">
+                    <option value="revenue">Sort: Lifetime revenue</option>
+                    <option value="units">Sort: Sold (30 days)</option>
+                    <option value="stock">Sort: Stock (lowest first)</option>
+                    <option value="price">Sort: Price</option>
+                    <option value="rating">Sort: Rating</option>
+                    <option value="name">Sort: Name</option>
+                </select>
+            </div>
+            <div id="products-table" aria-live="polite"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/static/js/shoppulse/products.js"></script>
+{% endblock %}
