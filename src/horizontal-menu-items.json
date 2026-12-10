@@ -1,8 +1,30 @@
 [
 	{
-		"name": "Dashboard",
-		"url": "index.html",
-		"icon": "grid-fill"
+		"name": "Store",
+		"key": "store",
+		"icon": "speedometer2",
+		"submenu": [
+			{
+				"name": "Overview",
+				"url": "index.html"
+			},
+			{
+				"name": "Orders",
+				"url": "orders.html"
+			},
+			{
+				"name": "Customers",
+				"url": "customers.html"
+			},
+			{
+				"name": "Products",
+				"url": "products.html"
+			},
+			{
+				"name": "Template Dashboard",
+				"url": "template-dashboard.html"
+			}
+		]
 	},
 	{
 		"name": "Components",
