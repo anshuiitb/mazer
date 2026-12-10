@@ -1,11 +1,35 @@
 [
   {
-    "name": "Menu",
+    "name": "Store",
     "isTitle": true
   },
   {
-    "name": "Dashboard",
+    "name": "Overview",
     "url": "index.html",
+    "icon": "speedometer2"
+  },
+  {
+    "name": "Orders",
+    "url": "orders.html",
+    "icon": "receipt"
+  },
+  {
+    "name": "Customers",
+    "url": "customers.html",
+    "icon": "people-fill"
+  },
+  {
+    "name": "Products",
+    "url": "products.html",
+    "icon": "box-seam"
+  },
+  {
+    "name": "Mazer Template",
+    "isTitle": true
+  },
+  {
+    "name": "Template Dashboard",
+    "url": "template-dashboard.html",
     "icon": "grid-fill"
   },
   {
@@ -327,14 +351,14 @@
         "name": "JS Vector Map",
         "url": "ui-map-jsvectormap.html"
       },
-			{
-				"name": "Leaflet Map",
-				"url": "ui-map-leaflet.html"
-			},
-			{
-				"name": "OpenLayers Map",
-				"url": "ui-map-openlayers.html"
-			}
+      {
+        "name": "Leaflet Map",
+        "url": "ui-map-leaflet.html"
+      },
+      {
+        "name": "OpenLayers Map",
+        "url": "ui-map-openlayers.html"
+      }
     ]
   },
   {
