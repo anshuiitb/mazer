@@ -1,5 +1,7 @@
 # ShopPulse Admin, a data-driven customization of Mazer
 
+**Live demo:** https://anshuiitb.github.io/mazer/ (rebuilt automatically on every push to `main` by `.github/workflows/pages.yml`)
+
 ShopPulse is a sales and inventory admin panel for a fictional electronics store.
 It is built on top of [Mazer](https://github.com/zuramai/mazer), the open-source
 Bootstrap 5 admin template. Mazer's build system, layout, sidebar and components
