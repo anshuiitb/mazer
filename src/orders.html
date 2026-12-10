@@ -1,0 +1,69 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/shoppulse.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading sp-heading">
+    <div>
+        <h3>Orders</h3>
+        <p class="sp-subtitle" id="orders-summary">Loading orders&hellip;</p>
+    </div>
+    <div class="sp-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="export-csv" disabled>
+            <i class="bi bi-download me-1"></i>Export CSV
+        </button>
+    </div>
+</div>
+
+<div class="page-content">
+    <section class="card">
+        <div class="card-body">
+            <div class="sp-toolbar mb-3">
+                <label class="sp-search mb-0">
+                    <span class="visually-hidden">Search orders</span>
+                    <i class="bi bi-search"></i>
+                    <input type="search" class="form-control" id="search" placeholder="Search order ID, customer or email" autocomplete="off">
+                </label>
+                <select class="form-select" id="channel" aria-label="Filter by channel">
+                    <option value="">All channels</option>
+                    <option>Web</option>
+                    <option>Mobile App</option>
+                    <option>Marketplace</option>
+                </select>
+                <select class="form-select" id="page-size" aria-label="Rows per page">
+                    <option value="10">10 / page</option>
+                    <option value="25">25 / page</option>
+                    <option value="50">50 / page</option>
+                </select>
+            </div>
+
+            <div class="sp-segmented mb-3" role="group" aria-label="Filter by status" id="status-filter"></div>
+
+            <div id="orders-table" aria-live="polite"></div>
+            <div class="sp-table-foot" id="orders-foot"></div>
+        </div>
+    </section>
+</div>
+
+<!-- Order detail: filled from GET /orders/:id -->
+<div class="modal fade" id="order-modal" tabindex="-1" aria-labelledby="order-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="order-modal-title">Order</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="order-modal-body"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/static/js/shoppulse/orders.js"></script>
+{% endblock %}
