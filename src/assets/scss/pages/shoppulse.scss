@@ -1,0 +1,759 @@
+// ShopPulse — styles for the data-driven store pages.
+// Built on Mazer's variables and Bootstrap 5 CSS custom properties so the same
+// rules work in light and dark mode.
+@import "../variables";
+
+:root {
+  --sp-primary: #{$primary};
+  --sp-primary-soft: rgba(91, 91, 214, 0.1);
+  --sp-surface: var(--bs-body-bg);
+  --sp-card: #fff;
+  --sp-border: #eceef6;
+  --sp-muted: #7c8098;
+  --sp-heading: #{$headings-color};
+  --sp-row-hover: #f7f7fd;
+}
+
+[data-bs-theme="dark"] {
+  --sp-primary-soft: rgba(141, 141, 240, 0.16);
+  --sp-card: #1e1e2d;
+  --sp-border: #2e3150;
+  --sp-muted: #9a9fbf;
+  --sp-heading: #e4e6f5;
+  --sp-row-hover: #25253a;
+}
+
+// Everything below is scoped to Mazer's #app shell. Mazer re-imports its whole
+// stylesheet under html[data-bs-theme="dark"], which outranks plain class
+// selectors in dark mode; the id keeps these page styles in charge in both themes.
+#app {
+  // ---------------------------------------------------------------------------
+  // Page heading with actions
+  // ---------------------------------------------------------------------------
+  .sp-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h3 {
+      margin-bottom: 0.25rem;
+    }
+
+    .sp-subtitle {
+      color: var(--sp-muted);
+      margin: 0;
+      font-size: 0.925rem;
+    }
+  }
+
+  .sp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sp-mode-pill {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    background: var(--sp-primary-soft);
+    color: var(--sp-primary);
+    white-space: nowrap;
+  }
+
+  // Segmented control (range picker, filters)
+  .sp-segmented {
+    display: inline-flex;
+    padding: 0.25rem;
+    gap: 0.15rem;
+    border-radius: 0.75rem;
+    background: var(--sp-card);
+    border: 1px solid var(--sp-border);
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+
+    .btn {
+      // Drive Bootstrap's own button variables so Mazer's dark-mode copy of
+      // .btn (scoped under html[data-bs-theme]) picks the same values up.
+      --bs-btn-active-bg: #{$primary};
+      --bs-btn-active-color: #fff;
+      --bs-btn-active-border-color: transparent;
+      --bs-btn-hover-color: #{$primary};
+      border: 0;
+      border-radius: 0.55rem;
+      padding: 0.35rem 0.8rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--sp-muted);
+      white-space: nowrap;
+
+      &:hover {
+        color: var(--sp-primary);
+      }
+
+      &.active {
+        background: var(--sp-primary);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(91, 91, 214, 0.35);
+      }
+
+      .sp-count {
+        margin-left: 0.35rem;
+        font-size: 0.72rem;
+        opacity: 0.75;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // KPI cards
+  // ---------------------------------------------------------------------------
+  .sp-kpi {
+    height: calc(100% - 2.2rem);
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1.4rem;
+    }
+
+    .sp-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-icon {
+      float: none;
+      flex: none;
+      width: 2.75rem;
+      height: 2.75rem;
+
+      i {
+        font-size: 1.35rem;
+      }
+    }
+
+    .sp-kpi-label {
+      color: var(--sp-muted);
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin: 0;
+    }
+
+    .sp-kpi-value {
+      color: var(--sp-heading);
+      font-weight: 800;
+      // Scales down on phones so long currency values never wrap mid-number.
+      font-size: clamp(1.05rem, 4.6vw, 1.6rem);
+      white-space: nowrap;
+      line-height: 1.1;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sp-kpi-foot {
+      font-size: 0.8rem;
+      color: var(--sp-muted);
+    }
+  }
+
+  // Three classes so these beat Mazer's `html[data-bs-theme] .stats-icon` rules.
+  .sp-kpi .stats-icon {
+    &.indigo { background-color: #{$primary}; }
+    &.teal { background-color: #0ea5a4; }
+    &.amber { background-color: #f59e0b; }
+    &.pink { background-color: #ec4899; }
+  }
+
+  .sp-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+
+    &.sp-delta-up {
+      color: #0f8a5f;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    &.sp-delta-down {
+      color: #d1344b;
+      background: rgba(239, 68, 68, 0.12);
+    }
+  }
+
+  [data-bs-theme="dark"] & {
+    .sp-delta-up {
+      color: #4ade80;
+    }
+    .sp-delta-down {
+      color: #f87171;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Cards, lists and tables
+  // ---------------------------------------------------------------------------
+  .sp-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+
+    h4 {
+      margin: 0;
+    }
+
+    a {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+  }
+
+  .sp-chart {
+    min-height: 300px;
+  }
+
+  .sp-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--sp-border);
+      font-size: 0.9rem;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    .sp-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .sp-legend-value {
+      margin-left: auto;
+      font-weight: 700;
+      color: var(--sp-heading);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .sp-table {
+    margin-bottom: 0;
+
+    th {
+      color: var(--sp-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom-width: 1px;
+    }
+
+    td {
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    tbody tr[data-order-id] {
+      cursor: pointer;
+    }
+
+    tbody tr:hover > * {
+      background-color: var(--sp-row-hover);
+    }
+
+    .sp-num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .sp-sort {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    text-transform: inherit;
+    letter-spacing: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    i {
+      opacity: 0.35;
+    }
+
+    &.active {
+      color: var(--sp-primary);
+
+      i {
+        opacity: 1;
+      }
+    }
+  }
+
+  .sp-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+
+    .sp-person-name {
+      font-weight: 700;
+      color: var(--sp-heading);
+      line-height: 1.2;
+    }
+
+    .sp-person-sub {
+      font-size: 0.8rem;
+      color: var(--sp-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .sp-avatar {
+    --sp-avatar: #{$primary};
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 50%;
+    font-weight: 800;
+    color: var(--sp-avatar);
+    background: color-mix(in srgb, var(--sp-avatar) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--sp-avatar) 30%, transparent);
+
+    &.sp-avatar-sm {
+      width: 2rem;
+      height: 2rem;
+      font-size: 0.72rem;
+    }
+    &.sp-avatar-md {
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 0.85rem;
+    }
+    &.sp-avatar-lg {
+      width: 4rem;
+      height: 4rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .sp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  $sp-badges: (
+    primary: (#{$primary}, rgba(91, 91, 214, 0.12)),
+    success: (#0f8a5f, rgba(16, 185, 129, 0.13)),
+    warning: (#b26b00, rgba(245, 158, 11, 0.16)),
+    info: (#0b7fa6, rgba(14, 165, 233, 0.13)),
+    danger: (#d1344b, rgba(239, 68, 68, 0.12)),
+    secondary: (#6b7089, rgba(107, 112, 137, 0.14)),
+  );
+
+  @each $name, $pair in $sp-badges {
+    .badge.sp-badge.sp-badge-#{$name} {
+      color: nth($pair, 1);
+      background: nth($pair, 2);
+    }
+  }
+
+  [data-bs-theme="dark"] & .badge.sp-badge {
+    &.sp-badge-primary { color: #a5a6f6; }
+    &.sp-badge-success { color: #4ade80; }
+    &.sp-badge-warning { color: #fbbf24; }
+    &.sp-badge-info { color: #38bdf8; }
+    &.sp-badge-danger { color: #f87171; }
+    &.sp-badge-secondary { color: #a3a8c3; }
+  }
+
+  // Top products / stock rows
+  .sp-rank-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed var(--sp-border);
+
+      &:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    .sp-rank-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sp-rank-name {
+      font-weight: 700;
+      color: var(--sp-heading);
+      font-size: 0.9rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sp-rank-value {
+      margin-left: auto;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress {
+      height: 0.4rem;
+    }
+  }
+
+  .sp-cat-icon {
+    --sp-cat: #{$primary};
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border-radius: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sp-cat);
+    background: color-mix(in srgb, var(--sp-cat) 14%, transparent);
+    font-size: 1.05rem;
+
+    &.sp-cat-icon-lg {
+      width: 3rem;
+      height: 3rem;
+      font-size: 1.4rem;
+    }
+  }
+
+  // Pipeline tiles
+  .sp-pipeline {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+
+    .sp-pipe {
+      border-radius: 0.75rem;
+      padding: 0.8rem 0.6rem;
+      text-align: center;
+      border: 1px solid var(--sp-border);
+
+      i {
+        font-size: 1.2rem;
+      }
+
+      .sp-pipe-count {
+        display: block;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--sp-heading);
+      }
+
+      .sp-pipe-label {
+        font-size: 0.78rem;
+        color: var(--sp-muted);
+        font-weight: 600;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Toolbar + pagination
+  // ---------------------------------------------------------------------------
+  .sp-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+
+    .sp-search {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 380px;
+
+      i {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--sp-muted);
+        pointer-events: none;
+      }
+
+      .form-control {
+        padding-left: 2.4rem;
+      }
+    }
+
+    .form-select {
+      width: auto;
+    }
+  }
+
+  .sp-table-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--sp-muted);
+
+    .pagination {
+      margin: 0;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Customer cards
+  // ---------------------------------------------------------------------------
+  .sp-customer-card {
+    height: calc(100% - 1.5rem);
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid transparent;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(38, 35, 92, 0.08);
+      border-color: var(--sp-border);
+      outline: none;
+    }
+
+    &:focus-visible {
+      border-color: var(--sp-primary);
+    }
+
+    .sp-customer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--sp-border);
+      text-align: center;
+
+      strong {
+        display: block;
+        color: var(--sp-heading);
+        font-size: 0.95rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      span {
+        font-size: 0.74rem;
+        color: var(--sp-muted);
+      }
+    }
+  }
+
+  .sp-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+
+    > div {
+      border: 1px solid var(--sp-border);
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.9rem;
+    }
+
+    span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--sp-muted);
+    }
+
+    strong {
+      color: var(--sp-heading);
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Products
+  // ---------------------------------------------------------------------------
+  .sp-stock {
+    min-width: 120px;
+
+    .progress {
+      height: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    small {
+      color: var(--sp-muted);
+    }
+  }
+
+  .sp-rating {
+    color: #f59e0b;
+    white-space: nowrap;
+
+    span {
+      color: var(--sp-muted);
+      font-size: 0.8rem;
+      margin-left: 0.2rem;
+    }
+  }
+
+  // Order detail
+  .sp-order-lines {
+    .sp-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed var(--sp-border);
+    }
+  }
+
+  .sp-totals {
+    dt {
+      font-weight: 400;
+      color: var(--sp-muted);
+    }
+    dd {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.3rem;
+    }
+    .sp-grand {
+      font-weight: 800;
+      color: var(--sp-heading);
+      font-size: 1.1rem;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Empty / error states
+  // ---------------------------------------------------------------------------
+  .sp-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+
+    > i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      color: var(--sp-primary);
+      background: var(--sp-primary-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    &.sp-state-compact {
+      padding: 1rem;
+    }
+  }
+
+  // Visually-hidden live region for screen-reader updates
+  .sp-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  @media (max-width: 575.98px) {
+    .sp-kpi .card-body {
+      padding: 1rem;
+    }
+
+    // Mazer's roomy card padding leaves too little width for tables on phones.
+    .card > .card-body,
+    .card > .card-header {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .sp-toolbar .sp-search {
+      max-width: none;
+    }
+
+    .sp-heading .sp-actions {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sp-customer-card,
+    .sp-table tbody tr {
+      transition: none;
+    }
+  }
+
+  // Progress tracks follow the theme (Mazer's dark track is near-white).
+  .sp-rank-list .progress,
+  .sp-progress {
+    height: 0.4rem;
+    background-color: var(--sp-border);
+  }
+}
+
+// Mazer doesn't theme Bootstrap's offcanvas, so give it the card surface.
+#app .offcanvas {
+  --bs-offcanvas-bg: var(--sp-card);
+  --bs-offcanvas-color: var(--bs-body-color);
+
+  .offcanvas-title {
+    color: var(--sp-heading);
+  }
+
+  .list-group-item {
+    background: transparent;
+    color: inherit;
+    border-color: var(--sp-border);
+  }
+}

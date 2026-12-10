@@ -28,7 +28,7 @@ $theme-colors-light: (
 $alert-colors: (
     primary: (
         text-color: #fff,
-        background-color: #435ebe
+        background-color: #5b5bd6
     ),
     secondary: (
         text-color: #383d41,
@@ -95,7 +95,7 @@ $btn-colors: (
 //
 // Settings for the `<body>` element.
 
-$body-bg: #f2f7ff !default;
+$body-bg: #f4f5fb !default;
 $body-color: #607080 !default;
 $body-text-align: null !default;
 
@@ -128,7 +128,7 @@ $grays: (
 ) !default;
 // fusv-enable
 
-$blue:    #435ebe !default;
+$blue:    #5b5bd6 !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #d63384 !default;
@@ -170,15 +170,15 @@ $dark:          $body-bg;
 // Mazer Variables
 
 $sidebar-bg: #fff !default;
-$sidebar-link-color: #25396f !default;
+$sidebar-link-color: #26235c !default;
 $sidebar-link-hover-bg:         rgb(240, 241, 245) !default;
-$sidebar-link-hover-color:      #25396f !default;
+$sidebar-link-hover-color:      #26235c !default;
 $sidebar-submenu-color:         $sidebar-link-color !default;
 $sidebar-submenu-hover-color:   $primary !default;
 
 // Pages
 $page-auth-bg:   $white !default;
-$page-auth-right-bg:   linear-gradient(90deg, #2d499d,#3f5491) !default;
+$page-auth-right-bg:   linear-gradient(90deg, #3f3fb0, #5b5bd6) !default;
 $page-error-bg:  #ebf3ff !default;
 
 // Divider
@@ -643,7 +643,7 @@ $headings-font-family:        null !default;
 $headings-font-style:         null !default;
 $headings-font-weight:        700 !default;
 $headings-line-height:        1.2 !default;
-$headings-color:              #25396f !default;
+$headings-color:              #26235c !default;
 
 // scss-docs-start display-headings
 $display-font-sizes: (
