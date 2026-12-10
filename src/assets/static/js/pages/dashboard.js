@@ -19,7 +19,7 @@ var optionsProfileVisit = {
       data: [9, 20, 30, 20, 10, 20, 30, 20, 10, 20, 30, 20],
     },
   ],
-  colors: "#435ebe",
+  colors: ["#5b5bd6"], // was a bare string, which ApexCharts ignores (bars rendered black)
   xaxis: {
     categories: [
       "Jan",
@@ -40,7 +40,7 @@ var optionsProfileVisit = {
 let optionsVisitorsProfile = {
   series: [70, 30],
   labels: ["Male", "Female"],
-  colors: ["#435ebe", "#55c6e8"],
+  colors: ["#5b5bd6", "#55c6e8"],
   chart: {
     type: "donut",
     width: "100%",
