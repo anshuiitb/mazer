@@ -1,0 +1,49 @@
+{% set title = 'Customers' %}
+{% set filename = 'customers.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="assets/scss/pages/shoppulse.scss">
+{% endblock %}
+
+{% block content %}
+<div class="page-heading sp-heading">
+    <div>
+        <h3>Customers</h3>
+        <p class="sp-subtitle" id="customers-summary">Loading customers&hellip;</p>
+    </div>
+</div>
+
+<div class="page-content">
+    <div class="sp-toolbar mb-3">
+        <label class="sp-search mb-0">
+            <span class="visually-hidden">Search customers</span>
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" id="search" placeholder="Search name, email or city" autocomplete="off">
+        </label>
+        <select class="form-select" id="sort" aria-label="Sort customers">
+            <option value="spent">Top spenders</option>
+            <option value="orders">Most orders</option>
+            <option value="recent">Recently active</option>
+            <option value="name">Name A–Z</option>
+        </select>
+    </div>
+    <div class="sp-segmented mb-4" role="group" aria-label="Filter by segment" id="segment-filter"></div>
+
+    <section class="row" id="customer-grid" aria-live="polite"></section>
+</div>
+
+<!-- Customer profile: filled from GET /customers/:id -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="customer-panel" aria-labelledby="customer-panel-title" style="--bs-offcanvas-width: 440px">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="customer-panel-title">Customer</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="customer-panel-body"></div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script type="module" src="assets/static/js/shoppulse/customers.js"></script>
+{% endblock %}
